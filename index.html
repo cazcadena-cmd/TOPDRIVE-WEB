@@ -5,6 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f5d21e">
+<meta name="color-scheme" content="light">
+<style id="topdrive-critical">
+:root{
+  --ink:#ffffff!important; --ink-2:#fbfaf4!important; --panel:#ffffff!important; --panel-2:#f6f5ef!important;
+  --line:rgba(18,18,18,.14)!important; --line-2:rgba(18,18,18,.28)!important;
+  --text:#121212!important; --muted:#4b4b45!important; --muted-2:#6d6d66!important;
+  --cyan:#8c7600!important; --blue:#121212!important; --primary:#121212!important;
+  --lime:#f5d21e!important; --amber:#f5d21e!important;
+}
+html,body{background:#fff!important;color:#121212!important}
+body::before{background:radial-gradient(900px 520px at 78% -6%,rgba(245,210,30,.2),transparent 66%),radial-gradient(620px 420px at 8% 28%,rgba(18,18,18,.045),transparent 70%),linear-gradient(180deg,#fff 0%,#fbfaf4 48%,#fff 100%)!important}
+body::after{background-image:linear-gradient(rgba(18,18,18,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(18,18,18,.05) 1px,transparent 1px)!important}
+.site-head{background:rgba(255,255,255,.86)!important;border-bottom-color:rgba(18,18,18,.1)!important}
+.brand-name{color:#121212!important}
+.hero::before{background:radial-gradient(circle,rgba(245,210,30,.2),transparent 64%)!important}
+.hero-watermark{-webkit-text-stroke-color:rgba(18,18,18,.1)!important}
+#hero-kicker{color:#f5d21e!important}
+.hero-copy,.hero-copy strong{color:#fff!important}
+.role-switch{background:rgba(18,18,18,.035)!important}
+.role-switch button{color:#fff!important;background:transparent!important}
+.role-switch button svg{color:#fff!important;stroke:#fff!important;fill:none!important}
+.role-switch button[aria-pressed="true"]{background:#f5d21e!important;color:#121212!important}
+.role-switch button[aria-pressed="true"] svg{color:#121212!important;stroke:#121212!important}
+.hero-stats strong,.hero-stats span{color:#fff!important}
+.map-card,.hero-bg-media,.stage-visual,.city-map-card{background-color:#121212!important}
+.ticker{background:#121212!important;border-color:rgba(245,210,30,.36)!important}
+.btn-primary{background:#f5d21e!important;color:#121212!important}
+.btn-ghost{background:rgba(245,210,30,.1)!important;border-color:rgba(18,18,18,.28)!important;color:#121212!important}
+.icon-btn{background:#fff!important;color:#121212!important}
+.icon-btn svg{color:#121212!important;stroke:#121212!important}
+.float-menu{background:#121212!important;color:#fff!important;border-color:rgba(245,210,30,.6)!important}
+.float-menu svg{color:#f5d21e!important;stroke:#f5d21e!important}
+.orbit-wrap{background:#121212!important;border-color:rgba(245,210,30,.4)!important}
+.orbit-core{background:#f5d21e!important;color:#121212!important}
+.fare-chip{background:#121212!important;border-color:rgba(245,210,30,.34)!important}
+.fare-chip strong{color:#f5d21e!important}
+.trip-card{background:#121212!important}
+.trip-meta strong,.trip-eta strong{color:#fff!important}
+.sec-head h2{color:#121212!important}
+.kicker{color:#8c7600!important}
+</style>
 <meta name="description" content="TOPDRIVE: movilidad segura, envíos y comercios aliados. Una plataforma mexicana para moverte distinto, con tarifa clara y conductores verificados.">
 <title>TOPDRIVE — Movilidad que se mueve contigo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect x='16' y='16' width='480' height='480' rx='70' fill='%23f5d21e'/%3E%3Cpath d='M74 108h240v66H218v211h-86V174H74z' fill='%23fff'/%3E%3Cpath d='M316 110c80 0 138 65 138 150s-58 150-138 150v-74c40 0 53-30 53-76s-13-76-53-76z' fill='%23fff'/%3E%3Ctext x='130' y='404' transform='rotate(-90 130 404)' font-family='Arial,sans-serif' font-size='46' font-weight='700' fill='%23121212'%3ETopDrive%3C/text%3E%3C/svg%3E">
@@ -837,7 +878,7 @@ html{scrollbar-gutter:stable;scrollbar-color:#2b5474 #070d16}
           <span class="orbit-core"><svg><use href="#i-spark"/></svg></span>
         </div>
         <div class="map-card">
-          <video class="hero-image hero-video" src="https://i.imgur.com/5TJm7By.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture width="560" height="520" aria-label="RUTA EN VIVO — ruta urbana TOPDRIVE"></video>
+          <video class="hero-image hero-video" src="https://i.imgur.com/20VKUsT.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture width="560" height="520" aria-label="RUTA EN VIVO — ruta urbana TOPDRIVE"></video>
         </div>
         <p class="side-label">Seguridad en ruta — seguimiento GPS</p>
       </div>
@@ -2792,6 +2833,14 @@ figcaption figure,.modal-content figure{background:#fff;border-color:rgba(18,18,
 .social-card[href*="facebook"]{background:#1877f2;border-color:#1877f2}
 .social-card[href*="youtube"]{background:#ff0033;border-color:#ff0033}
 .social-card:hover{filter:brightness(1.08)}
+/* Colores finales del hero (prevalecen sobre reglas anteriores) */
+#hero-kicker{color:#f5d21e!important}
+.hero-copy,.hero-copy strong{color:#ffffff!important}
+.role-switch button{color:#ffffff!important}
+.role-switch button svg{color:#ffffff!important;stroke:#ffffff!important;fill:none!important}
+.role-switch button[aria-pressed="true"]{color:#121212!important}
+.role-switch button[aria-pressed="true"] svg{color:#121212!important;stroke:#121212!important}
+.hero-stats strong,.hero-stats span{color:#ffffff!important}
 </style>
 <script>
 (function(){
