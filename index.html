@@ -799,7 +799,7 @@ html{scrollbar-gutter:stable;scrollbar-color:#2b5474 #070d16}
 <main id="inicio">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-bg-media" id="hero-bg-media" aria-hidden="true">
-      <video src="https://i.imgur.com/CuSh8t9.mp4" data-bg-video="https://i.imgur.com/CuSh8t9.mp4" autoplay muted loop playsinline preload="auto" tabindex="-1"></video>
+      <video src="https://i.imgur.com/btkzgg0.mp4" data-bg-video="https://i.imgur.com/btkzgg0.mp4" autoplay muted loop playsinline preload="auto" tabindex="-1"></video>
       <span class="bg-badge"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z"/></svg>TOPDRIVE en movimiento · Video</span>
     </div>
     <div class="hero-watermark" aria-hidden="true">TOPDRIVE</div>
@@ -1118,7 +1118,7 @@ html{scrollbar-gutter:stable;scrollbar-color:#2b5474 #070d16}
   </section>
   <section class="social-section" id="redes-bikar" aria-labelledby="social-title">
     <div class="social-bg-media" aria-hidden="true">
-      <video data-ambient src="https://i.imgur.com/o4y7e1j.mp4" muted loop playsinline preload="metadata" disablepictureinpicture tabindex="-1"></video>
+      <video data-ambient src="https://i.imgur.com/iUm13tL.mp4" muted loop playsinline preload="metadata" disablepictureinpicture tabindex="-1"></video>
     </div>
     <div class="shell social-grid-wrap">
       <div class="social-intro reveal">
@@ -1137,7 +1137,7 @@ html{scrollbar-gutter:stable;scrollbar-color:#2b5474 #070d16}
   </section>
   <section class="closing" aria-labelledby="closing-title">
     <div class="closing-bg-media" id="closing-bg-media" aria-hidden="true">
-      <video data-ambient data-bg-video="https://i.imgur.com/GQ6l9vl.mp4" src="https://i.imgur.com/GQ6l9vl.mp4" muted loop playsinline preload="metadata" disablepictureinpicture tabindex="-1"></video>
+      <video data-ambient data-bg-video="https://i.imgur.com/UhdRm24.mp4" src="https://i.imgur.com/UhdRm24.mp4" muted loop playsinline preload="metadata" disablepictureinpicture tabindex="-1"></video>
     </div>
     <div class="shell closing-in reveal">
       <span class="kicker" style="justify-content:center">TOPDRIVE · Tu ciudad, en movimiento</span>
@@ -1502,7 +1502,6 @@ empieza <span class="grad">aquí.</span></h2>
   <div class="modal-actions"><button type="button" class="modal-primary" data-modal="privacy">Leer la política de privacidad <span data-icon="arrow-right"></span></button></div>
 </template>
 <template id="content-claims">
-  <div class="legal-notice"><span data-icon="info"></span><div><strong>Demostración local, sin envío al proveedor.</strong> Este formulario valida tus datos y genera una constancia en tu navegador. No presenta el reclamo ante TOPDRIVE ni ante INDECOPI. [COMPLETAR: endpoint seguro, operadora, canales y conexión al libro oficial para habilitar el registro real].</div></div>
   <form id="claim-form">
     <div class="claim-grid">
       <div class="field full"><label>Tipo de solicitud</label><div style="display:flex;gap:12px;flex-wrap:wrap"><label style="display:flex;align-items:center;gap:5px;font-weight:700;font-size:10.5px;cursor:pointer"><input type="radio" name="claimType" value="Reclamo" checked required style="accent-color:#275c98">Reclamo <span style="font-weight:400;color:#7d90a2;font-size:9px">· servicio</span></label><label style="display:flex;align-items:center;gap:5px;font-weight:700;font-size:10.5px;cursor:pointer"><input type="radio" name="claimType" value="Queja" style="accent-color:#275c98">Queja <span style="font-weight:400;color:#7d90a2;font-size:9px">· atención</span></label></div></div>
@@ -2779,6 +2778,120 @@ figcaption figure,.modal-content figure{background:#fff;border-color:rgba(18,18,
   .offer-vs{padding:2px 0}
 }
 </style>
+<style>
+/* Ajustes solicitados: videos, botones sociales y mapa */
+.city-map-card{border-radius:22px}
+.social-bg-media.ready{opacity:.38}
+.social-bg-media::after{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.08) 24%,rgba(255,255,255,.08) 76%,rgba(255,255,255,.9))}
+.social-card,.social-card strong,.social-card small{color:#fff!important}
+.social-card small{color:rgba(255,255,255,.84)!important}
+.social-card .social-ic{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.38)}
+.social-card .social-ic img{filter:brightness(0) invert(1)}
+.social-card[href*="tiktok"]{background:#000;border-color:#000}
+.social-card[href*="instagram"]{background:linear-gradient(135deg,#8134af,#dd2a7b 48%,#f58529);border-color:#c13584}
+.social-card[href*="facebook"]{background:#1877f2;border-color:#1877f2}
+.social-card[href*="youtube"]{background:#ff0033;border-color:#ff0033}
+.social-card:hover{filter:brightness(1.08)}
+</style>
+<script>
+(function(){
+  'use strict';
+  var pax = document.getElementById('paxOffer');
+  if (!pax) return;
+  var drv = document.getElementById('driverCounter');
+  var paxAmount = document.getElementById('paxAmount');
+  var drvAmount = document.getElementById('driverAmount');
+  var paxSend = document.getElementById('paxSend');
+  var drvSend = document.getElementById('driverSend');
+  var accept = document.getElementById('acceptCounter');
+  var reset = document.getElementById('offerReset');
+  var status = document.getElementById('negotiationStatus');
+  var log = document.getElementById('negotiationLog');
+  var offerSent = false, counterSent = false;
+  function money(n){ return '$' + Number(n).toLocaleString('es-MX') + ' MXN'; }
+  function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+  function paintRange(el){
+    var min = Number(el.min), max = Number(el.max);
+    el.style.setProperty('--fill', ((Number(el.value) - min) / (max - min) * 100) + '%');
+  }
+  function paint(){
+    paintRange(pax); paintRange(drv);
+    if (paxAmount && paxAmount.firstChild) paxAmount.firstChild.nodeValue = money(pax.value);
+    if (drvAmount && drvAmount.firstChild) drvAmount.firstChild.nodeValue = money(drv.value);
+  }
+  function setStatus(text){
+    var s = status && status.querySelector('span');
+    if (s) s.textContent = text;
+  }
+  function addLog(who, text){
+    if (!log) return;
+    var row = document.createElement('div');
+    row.className = 'offer-log-item';
+    var b = document.createElement('b');
+    b.textContent = who;
+    var s = document.createElement('span');
+    s.textContent = text;
+    row.appendChild(b); row.appendChild(s);
+    log.appendChild(row);
+    while (log.children.length > 4) log.removeChild(log.firstChild);
+  }
+  pax.addEventListener('input', function(){
+    paint();
+    offerSent = false; counterSent = false;
+    if (accept) accept.disabled = true;
+    if (paxSend) paxSend.disabled = false;
+    if (drvSend) drvSend.disabled = false;
+    setStatus('Pasajero ajustando la oferta. Confirma cuando esté lista.');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-offer-add]'), function(btn){
+    btn.addEventListener('click', function(){
+      pax.value = String(clamp(Number(pax.value) + Number(btn.getAttribute('data-offer-add')), Number(pax.min), Number(pax.max)));
+      pax.dispatchEvent(new Event('input'));
+    });
+  });
+  paxSend.addEventListener('click', function(){
+    offerSent = true; counterSent = false;
+    drv.value = String(clamp(Number(pax.value) + 25, Number(drv.min), Number(drv.max)));
+    paint();
+    if (accept) accept.disabled = true;
+    if (drvSend) drvSend.disabled = false;
+    addLog('Pasajero', 'Oferta enviada: ' + money(pax.value));
+    setStatus('Oferta enviada al conductor. Ya puede enviar una contraoferta.');
+  });
+  drv.addEventListener('input', function(){
+    paint();
+    if (counterSent) { counterSent = false; if (accept) accept.disabled = true; }
+    if (offerSent) setStatus('Conductor preparando su contraoferta.');
+  });
+  drvSend.addEventListener('click', function(){
+    if (!offerSent){
+      setStatus('Primero envía una oferta como pasajero para iniciar la negociación.');
+      return;
+    }
+    counterSent = true;
+    if (accept) accept.disabled = false;
+    addLog('Conductor', 'Contraoferta enviada: ' + money(drv.value));
+    setStatus('Contraoferta recibida. El pasajero puede aceptarla o ajustar su oferta.');
+  });
+  accept.addEventListener('click', function(){
+    if (!counterSent) return;
+    pax.value = String(clamp(Number(drv.value), Number(pax.min), Number(pax.max)));
+    paint();
+    paxSend.disabled = true; drvSend.disabled = true; accept.disabled = true;
+    addLog('Acuerdo', 'Monto acordado: ' + money(drv.value));
+    setStatus('Acuerdo cerrado. Ambos ven el mismo monto antes de confirmar el servicio.');
+  });
+  reset.addEventListener('click', function(){
+    pax.value = '220'; drv.value = '245';
+    offerSent = false; counterSent = false;
+    paxSend.disabled = false; drvSend.disabled = false; accept.disabled = true;
+    paint();
+    if (log) log.innerHTML = '<div class="offer-log-item"><b>TOPDRIVE</b><span>La tarifa base se muestra antes de cualquier oferta.</span></div>';
+    setStatus('Elige un monto y envía la oferta para iniciar la negociación.');
+  });
+  paint();
+})();
+</script>
 </body>
 </html>
 
