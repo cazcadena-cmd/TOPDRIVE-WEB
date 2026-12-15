@@ -865,7 +865,7 @@ html{scrollbar-gutter:stable;scrollbar-color:#2b5474 #070d16}
         </div>
         <div class="hero-stats reveal">
           <div><strong>09</strong><span>Ciudades en red</span></div>
-          <div><strong>05</strong><span>Servicios integrados</span></div>
+          <div><strong>04</strong><span>Servicios integrados</span></div>
           <div><strong>24/7</strong><span>Soporte en ruta</span></div>
         </div>
       </div>
@@ -945,7 +945,7 @@ html{scrollbar-gutter:stable;scrollbar-color:#2b5474 #070d16}
         <div>
           <span class="kicker">03 / Servicios</span>
           <h2 id="svc-title">Una red.
-<span class="grad">Cinco formas</span> de moverte.</h2>
+<span class="grad">Cuatro formas</span> de moverte.</h2>
         </div>
         <p class="lead">Movilidad, entregas y carga en un mismo ecosistema. Filtra, revisa el detalle y entra al módulo que necesitas.</p>
         <span class="sec-index" aria-hidden="true">03</span>
@@ -1300,11 +1300,11 @@ empieza <span class="grad">aquí.</span></h2>
 .hero-bg-media video{width:100%;height:100%;object-fit:cover;transform:translateZ(0);backface-visibility:hidden;will-change:transform}
 /* Video del hero (tarjeta) con esquinas curvas y reproducción fluida */
 .stage-visual::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:center/cover no-repeat;opacity:0;transition:opacity .6s ease}
-.stage-visual[data-stage="0"]::after{background-image:url('https://i.imgur.com/FzgRJko.png');opacity:.16}
-.stage-visual[data-stage="1"]::after{background-image:url('https://i.imgur.com/UJoLwme.png');opacity:.16}
-.stage-visual[data-stage="4"]::after{background-image:url('https://i.imgur.com/hMJQC4v.png');opacity:.16}
+.stage-visual[data-stage="0"]::after{background-image:url('https://i.imgur.com/FzgRJko.png');opacity:.3}
+.stage-visual[data-stage="1"]::after{background-image:url('https://i.imgur.com/UJoLwme.png');opacity:.3}
+.stage-visual[data-stage="4"]::after{background-image:url('https://i.imgur.com/hMJQC4v.png');opacity:.3}
 .stage-bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s ease;transform:translateZ(0);backface-visibility:hidden}
-.stage-visual[data-stage="2"] .stage-bg-video,.stage-visual[data-stage="3"] .stage-bg-video{opacity:.16}
+.stage-visual[data-stage="2"] .stage-bg-video,.stage-visual[data-stage="3"] .stage-bg-video{opacity:.28}
 .social-section{position:relative;isolation:isolate;overflow:hidden}
 .social-bg-media{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1s ease}
 .social-bg-media.ready{opacity:.14}
@@ -1812,14 +1812,14 @@ Comprobante local, sin presentación oficial.</span></div>
   paintStage(); paintPlay(); restartStageTimer();
   /* ---------- Services ---------- */
   var SERVICES = [
-    { id:'taxi', name:'TOPDRIVE TAXI', cat:'pasajeros', catLabel:'Pasajeros', tag:'Standard · Confort · 6 pasajeros', icon:'taxi', mode:'mobile', video:'https://i.imgur.com/NgnJiV3.mp4', poster:'https://i.imgur.com/NgnJiV3l.jpg', desc:'Tu taxi por aplicativo en tres modalidades: Standard, Confort y 6 pasajeros. Configura tu solicitud, revisa la tarifa y confirma los detalles antes de iniciar el viaje.', chips:['Taxi por aplicativo','Tarifa antes de confirmar','Conductor verificado'], tiers:[
+    { id:'taxi', name:'TOPDRIVE TAXI', cat:'pasajeros', catLabel:'Pasajeros', tag:'Standard · Confort · 6 pasajeros', icon:'taxi', mode:'mobile', video:'https://i.imgur.com/paDjvoy.mp4', poster:'https://i.imgur.com/NgnJiV3l.jpg', desc:'Tu taxi por aplicativo en tres modalidades: Standard, Confort y 6 pasajeros. Configura tu solicitud, revisa la tarifa y confirma los detalles antes de iniciar el viaje.', chips:['Taxi por aplicativo','Tarifa antes de confirmar','Conductor verificado'], tiers:[
       { name:'TOPDRIVE TAXI STANDARD', icon:'car', label:'Costos standard', text:'Cualquier auto mayor a 7 años de antigüedad, con costos standard.' },
       { name:'TOPDRIVE TAXI CONFORT', icon:'star', label:'Más comodidad', text:'Autos menores a 7 años de antigüedad.' },
       { name:'TOPDRIVE TAXI 6 PASAJEROS', icon:'users', label:'Más espacio', text:'Movilidades más amplias y espaciosas.' }
     ] },
-    { id:'pets', name:'TOPDRIVE PETS', cat:'pasajeros', catLabel:'Pasajeros', tag:'Ellos también van', icon:'paw', mode:'mobile', video:'https://i.imgur.com/DscglW2.mp4', poster:'https://i.imgur.com/DscglW2l.jpg', desc:'Una modalidad para planear salidas con tu mascota. Antes de solicitar el servicio, confirma las condiciones de tamaño, traslado y documentación que correspondan.', chips:['Viajes con mascotas','Condiciones por unidad','Disponibilidad en la app'] },
-    { id:'envios', name:'TOPDRIVE ENVÍOS', cat:'delivery', catLabel:'Delivery', tag:'Conecta tus entregas', icon:'package', mode:'wide', video:'https://i.imgur.com/pppRbfN.mp4', poster:'https://i.imgur.com/pppRbfNl.jpg', desc:'Para documentos, paquetes y pedidos que necesitas enviar dentro de la cobertura disponible. Revisa las políticas de mensajería y prepara tu envío conforme a ellas.', chips:['Documentos y paquetes','Delivery urbano','Políticas de envío'] },
-    { id:'moto', name:'TOPDRIVE MOTO', cat:'pasajeros', catLabel:'Pasajeros', tag:'Ágil y práctico', icon:'moto', mode:'mobile', video:'https://i.imgur.com/vjMWZf6.mp4', poster:'https://i.imgur.com/vjMWZf6l.jpg', desc:'Consulta una alternativa de movilidad en la app. La cobertura, el tipo de servicio, la documentación y las condiciones de seguridad dependen de la habilitación local.', chips:['Consulta cobertura','Movilidad urbana','Seguridad vial'] },
+    { id:'pets', name:'TOPDRIVE PETS', cat:'pasajeros', catLabel:'Pasajeros', tag:'Ellos también van', icon:'paw', mode:'mobile', video:'https://i.imgur.com/9GZfGcy.mp4', poster:'https://i.imgur.com/DscglW2l.jpg', desc:'Una modalidad para planear salidas con tu mascota. Antes de solicitar el servicio, confirma las condiciones de tamaño, traslado y documentación que correspondan.', chips:['Viajes con mascotas','Condiciones por unidad','Disponibilidad en la app'] },
+    { id:'envios', name:'TOPDRIVE ENVÍOS', cat:'delivery', catLabel:'Delivery', tag:'Conecta tus entregas', icon:'package', mode:'wide', video:'https://i.imgur.com/RtyEKNW.mp4', poster:'https://i.imgur.com/pppRbfNl.jpg', desc:'Para documentos, paquetes y pedidos que necesitas enviar dentro de la cobertura disponible. Revisa las políticas de mensajería y prepara tu envío conforme a ellas.', chips:['Documentos y paquetes','Delivery urbano','Políticas de envío'] },
+    { id:'moto', name:'TOPDRIVE MOTO', cat:'pasajeros', catLabel:'Pasajeros', tag:'Ágil y práctico', icon:'moto', mode:'mobile', video:'https://i.imgur.com/CDFiuRY.mp4', poster:'https://i.imgur.com/vjMWZf6l.jpg', desc:'Consulta una alternativa de movilidad en la app. La cobertura, el tipo de servicio, la documentación y las condiciones de seguridad dependen de la habilitación local.', chips:['Consulta cobertura','Movilidad urbana','Seguridad vial'] },
   ];
   var FILTERS = [
     { id:'todos', label:'Todos' },
