@@ -1074,11 +1074,11 @@ html{scrollbar-gutter:stable;scrollbar-color:#2b5474 #070d16}
                 <h4>La app está a un toque</h4>
                 <p>El portal se carga únicamente cuando lo pides. Sin descargas ocultas ni procesos en segundo plano.</p>
                 <button class="btn btn-primary btn-sm" id="load-app">Cargar la app <svg class="arrow"><use href="#i-arrow-right"/></svg></button>
-                <a href="https://cazcadena-cmd.github.io/BIKAR/" target="_blank" rel="noopener noreferrer" style="font-size:9px;color:#8da9bf;text-decoration:underline;text-underline-offset:3px">Abrir en una pestaña nueva</a>
+                <a href="https://cazcadena-cmd.github.io/TOPDRIVEMEXICO/" target="_blank" rel="noopener noreferrer" style="font-size:9px;color:#8da9bf;text-decoration:underline;text-underline-offset:3px">Abrir en una pestaña nueva</a>
               </div>
             </div>
           </div>
-          <div class="device-caption"><i></i><span id="device-caption-text">Vista móvil · 390 px</span><a href="https://cazcadena-cmd.github.io/BIKAR/" target="_blank" rel="noopener noreferrer" style="color:#b7d3e6;text-decoration:underline;text-underline-offset:2px;margin-left:4px">Abrir aparte ↗</a></div>
+          <div class="device-caption"><i></i><span id="device-caption-text">Vista móvil · 390 px</span><a href="https://cazcadena-cmd.github.io/TOPDRIVEMEXICO/" target="_blank" rel="noopener noreferrer" style="color:#b7d3e6;text-decoration:underline;text-underline-offset:2px;margin-left:4px">Abrir aparte ↗</a></div>
         </div>
         <div class="portal-side reveal">
           <div class="portal-support">
@@ -2302,7 +2302,7 @@ Comprobante local, sin presentación oficial.</span></div>
       var area = $('#app-error-description', dlg);
       var status = $('#diagnostic-copy-status', dlg);
       if (!area || area.value.trim().length < 10){ if (status) status.textContent = 'Describe el error con al menos 10 caracteres. No incluyas contraseñas.'; if (area) area.focus(); return; }
-      var report = 'REPORTE PARA SOPORTE TOPDRIVE\nReferencia: https://cazcadena-cmd.github.io/BIKAR/\nFecha: ' + new Date().toISOString() + '\nEstado de red: ' + (navigator.onLine ? 'Conectado (servidor TOPDRIVE no verificado)' : 'Sin conexión') + '\nNavegador: ' + navigator.userAgent + '\nIdioma: ' + navigator.language + '\nError descrito: ' + area.value.trim() + '\nGenerado localmente; no enviado automáticamente.';
+      var report = 'REPORTE PARA SOPORTE TOPDRIVE\nReferencia: https://cazcadena-cmd.github.io/TOPDRIVEMEXICO/\nFecha: ' + new Date().toISOString() + '\nEstado de red: ' + (navigator.onLine ? 'Conectado (servidor TOPDRIVE no verificado)' : 'Sin conexión') + '\nNavegador: ' + navigator.userAgent + '\nIdioma: ' + navigator.language + '\nError descrito: ' + area.value.trim() + '\nGenerado localmente; no enviado automáticamente.';
       copyText(report).then(function(ok){
         if (status) status.textContent = ok ? 'Reporte copiado. Compártelo únicamente por un canal oficial de TOPDRIVE.' : 'No se pudo copiar. Selecciona el texto y compártelo por un canal oficial.';
       });
